@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460">
+<defs>
+ <linearGradient id="front" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#416cb3"/><stop offset="1" stop-color="#10233f"/></linearGradient>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#add4ff"/><stop offset=".56" stop-color="#5488ed"/><stop offset="1" stop-color="#223c72"/></linearGradient>
+ <linearGradient id="orbit"><stop stop-color="#5c94ff" stop-opacity=".22"/><stop offset=".48" stop-color="#9cbeff" stop-opacity=".85"/><stop offset="1" stop-color="#5c94ff" stop-opacity=".18"/></linearGradient>
+ <radialGradient id="base"><stop stop-color="#5b91fa" stop-opacity=".42"/><stop offset="1" stop-color="#385dba" stop-opacity="0"/></radialGradient>
+ <style>.marker{transform-origin:280px 233px;animation:spin 16s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.marker{animation:none}}</style>
+</defs>
+<ellipse cx="280" cy="328" rx="194" ry="80" fill="url(#base)"/>
+<g fill="none" stroke="#6f9ff4" stroke-opacity=".39">
+ <circle cx="280" cy="233" r="170" stroke-dasharray="1 8"/>
+ <circle cx="280" cy="233" r="186" stroke-dasharray="16 16" stroke-opacity=".2"/>
+ <path d="M280 38v28m0 335v24M85 233h26m338 0h26m-338-139 15 15m256 253 15 15M422 93l-16 16M152 360l-15 15"/>
+</g>
+<g transform="rotate(-16 280 233)" fill="none" stroke="url(#orbit)">
+ <ellipse cx="280" cy="233" rx="209" ry="102"/>
+ <ellipse cx="280" cy="233" rx="224" ry="113" stroke-dasharray="3 6" opacity=".5"/>
+ <circle cx="89" cy="191" r="4" fill="#86aaff" stroke="none"/>
+ <circle cx="442" cy="171" r="5" fill="#86aaff" stroke="none"/>
+</g>
+<g class="marker"><circle cx="280" cy="63" r="4" fill="#c5dcff"/><circle cx="280" cy="63" r="11" fill="none" stroke="#82aaff" stroke-opacity=".55"/></g>
+<g stroke-linejoin="round">
+ <path d="m160 197 120-69 120 66v126l-120 71-120-65Z" fill="#0a1328" stroke="#4666a1"/>
+ <path d="m160 184 120-69 120 66v127l-120 72-120-66Z" fill="url(#front)" stroke="#6c93d8"/>
+ <path d="m280 249 120-68v127l-120 72Z" fill="#192f57" stroke="#5275b2"/>
+ <path d="m160 184 120-69 120 66-120 72Z" fill="url(#top)" stroke="#b2d1ff"/>
+ <path d="m180 185 101-57 99 54-99 58Z" fill="#203e78" stroke="#9bbdff" opacity=".94"/>
+ <path d="m208 185 73-42 71 39-71 42Z" fill="#172d54" stroke="#7aa5fa"/>
+ <path d="m257 179 23-13 26 14-25 15Z" fill="#75a7ff" stroke="#d0e2ff"/>
+ <path d="m257 179v12l24 14v-10Z" fill="#3a65ba" stroke="#8cb6ff"/>
+ <path d="m281 195 25-15v12l-25 13Z" fill="#27477f" stroke="#8cb6ff"/>
+ <path d="m170 263 98 57m-98-48 98 57m23 4 96-58m-96 67 96-58" stroke="#7e9fd1" stroke-opacity=".38"/>
+ <path d="m172 224 96 56m24 0 96-57" stroke="#b7d0ff" stroke-opacity=".64"/>
+ <path d="m171 300 98 56m22 1 97-58" fill="none" stroke="#85aafa" stroke-width="2"/>
+ <path d="m330 284 34-20v5l-34 20zm9 10 25-15v4l-25 15z" fill="#81affd" stroke="none"/>
+</g>
+<path d="M57 64V51h27m392 0h27v13M57 381v13h27m392 0h27v-13" fill="none" stroke="#7c99ca" stroke-opacity=".75"/>
+</svg>
