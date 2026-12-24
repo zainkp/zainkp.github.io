@@ -9,6 +9,25 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=d2db6494">
 <script src="projects.js?v=d2db6494" defer></script>
+<style>
+.connect-links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:min(100%,410px);flex-shrink:0}
+.connect-links a{--paper:#f7f4ec;display:flex;align-items:center;gap:12px;border:1px solid #a1aaa0;border-radius:8px;padding:14px 18px;text-decoration:none;font:bold 16px DM,sans-serif;min-height:58px}
+.connect-links svg{width:21px;height:21px;flex:none}
+.connect-links span{margin-left:auto;display:flex}.connect-links span svg{width:17px;height:17px}
+.connect-links [download]{grid-column:1/-1;background:#192820;color:#fff;border-color:#192820}
+.connect-links small{color:#c7d4c9;font:12px monospace;letter-spacing:1px}
+.connect-links a:focus-visible{outline:3px solid #d94a25;outline-offset:3px}
+@media(hover:hover){.connect-links a:hover{--paper:#e1e7dc;background:var(--paper);border-color:#607365;color:#192820}
+.connect-links [download]:hover{background:#2f4939;color:white}}
+@media(prefers-reduced-motion:no-preference){
+.connect-links a,.connect-links span{transition:background .2s,border-color .2s,transform .2s}
+.connect-links a:active{transform:scale(.96)}
+@media(hover:hover){.connect-links a:hover{transform:translateY(-3px)}
+.connect-links a:hover span{transform:translate(3px,-3px)}
+.connect-links [download]:hover span{transform:translateY(4px)}}}
+@media(max-width:900px){.connect-links{width:100%;max-width:550px}}
+@media(max-width:460px){.connect-links{gap:8px}.connect-links a{font-size:14px;padding:12px 10px;gap:7px;min-height:52px}.connect-links svg{width:18px}.connect-links span{font-size:18px}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -112,7 +131,20 @@
 </div></section>
   <section id="contact" class="section contact" aria-labelledby="contact-title">
     <div><p class="eyebrow"><span class="dash"></span> CONTACT</p><h2 id="contact-title">Let’s connect.</h2><a href="mailto:zainkp777@gmail.com">zainkp777@gmail.com</a><p>Class of 2028 · Open to internships and project collaborations, especially in blockchain and web development.</p></div>
-    <div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/muhammed-zain-k-p">LinkedIn</a><a class="btn" href="https://github.com/zainkp">GitHub ↗</a><a class="btn" download href="Muhammed-Zain-KP-CV.pdf">Download CV ↓</a></div>
+    <div class="connect-links">
+      <a href="https://www.linkedin.com/in/muhammed-zain-k-p" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><g fill="var(--paper)"><circle cx="6.5" cy="6.7" r="1.6"/><path d="M5 9.5h3v9.4H5zm5 0h2.9v1.3c1.8-2.7 6.4-2.2 6.4 2.7v5.4h-3v-5c0-2.9-3.3-2.7-3.3 0v5h-3z"/></g></svg>
+        LinkedIn<span aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5H15V15"/></svg></span>
+      </a>
+      <a href="https://github.com/zainkp" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.8-4.1-1.4-4.1-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.4 4.7 18.4 5 18.4 5c.7 1.7.2 3 .1 3.3.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></svg>
+        GitHub<span aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5H15V15"/></svg></span>
+      </a>
+      <a download href="Muhammed-Zain-KP-CV.pdf">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>
+        Download CV<small>PDF</small><span aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2V14M5 9L10 14L15 9M3 14V18H17V14"/></svg></span>
+      </a>
+    </div>
   </section>
 </main>
 <footer class="shell footer"><span>Muhammed Zain K P</span><a href="#top">Back to top</a></footer>
