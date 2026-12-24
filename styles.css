@@ -30,3 +30,12 @@ h1{letter-spacing:-.074em;word-spacing:.055em}.archive article{overflow-wrap:any
 #av1:checked~div label:first-child,#av2:checked~div label:nth-child(2),#av3:checked~div label:last-child{color:var(--accent);border-color:currentColor;font-weight:bold}
 .av:focus-within .av-nav{outline:1px dashed #ffffff60}
 @media(prefers-reduced-motion:reduce){.av *{transition:none;animation:none!important}}
+.actions,.links,.labcontrols{flex-wrap:wrap;gap:14px 22px}.links,.labcontrols,#viewer div{display:flex;align-items:center;margin:18px 0;font-size:15px;font-weight:bold}
+.featured>*{min-width:0}.labwrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;grid-column:1/-1;border-block:var(--rule);padding:34px 0}
+#lab{min-width:0;scroll-margin-top:30px}#lab h3{margin:10px 0}#lab p:not(.eyebrow),.pipeline{font-size:16px}
+#lab output,.pipeline{display:block;background:#e6ebe1;color:#18332b;padding:14px;margin-top:15px;font-size:15px}.pipeline div{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:center}.pipeline div+div{border-top:var(--rule);margin-top:12px;padding-top:12px}.pipeline b{color:#b43816}
+#lab code{overflow-wrap:anywhere;font-size:12px}.labcontrols{gap:6px}.labcontrols button{padding:8px 12px;font-size:14px}.labcontrols button:disabled{opacity:.5;pointer-events:none}.labcontrols button:first-child{background:#182e24;color:white}
+.shot{display:block;cursor:zoom-in}.shot img{width:100%;display:block;border:var(--rule)}.gallery,.case>.shot{margin-bottom:26px;position:relative}.gallery a~a{display:none}.gallery button{position:absolute;right:10px;bottom:10px;background:#faf8ed;color:#182e24;font-size:13px;box-shadow:0 2px 12px #0002}
+#viewer{width:min(94vw,1320px);padding:14px;border:none;background:#f7f4ec}#viewer::backdrop{background:#0d1917da}#viewer img{width:100%;max-height:70vh;object-fit:contain}#viewer div{justify-content:space-between;margin:6px 0}#viewer button{font-size:14px;padding:7px 12px}
+#trade{font:inherit;padding:6px;background:transparent;border:var(--rule);margin:14px 0}.case-visual.focus{min-height:auto;aspect-ratio:2.2}.focus svg{height:90px;margin:auto}.focus svg text{fill:#192820}
+@media(max-width:850px){.labwrap{grid-template-columns:1fr}.contact{flex-wrap:wrap}.pipeline{font-size:13px;padding:8px}.pipeline div{gap:3px}.actions{gap:12px}.hero .btn{font-size:14px}.hero .primary{padding:12px}.intro .eyebrow{font-size:14px}}

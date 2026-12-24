@@ -74,3 +74,38 @@ function hills(){
 hills()
 let width=innerWidth
 addEventListener('resize',()=>{if(width!==innerWidth){width=innerWidth;hills()}})
+
+const viewer=document.querySelector('#viewer')
+let shots=[],position=0
+function showFrame(i){
+ position=(i+shots.length)%shots.length
+ const active=shots[position],picture=viewer.querySelector('img')
+ picture.src=active.href
+ picture.alt=active.querySelector('img').alt
+ viewer.querySelector('b').textContent=active.dataset.gallery
+ viewer.querySelector('span').textContent=(position+1)+' / '+shots.length
+ viewer.lastElementChild.hidden=shots.length===1
+}
+document.querySelectorAll('.shot').forEach(a=>a.onclick=e=>{
+ e.preventDefault()
+ shots=[...document.querySelectorAll('.shot')].filter(el=>el.dataset.gallery===a.dataset.gallery)
+ showFrame(shots.indexOf(a))
+ viewer.showModal()
+})
+document.querySelectorAll('.gallery button').forEach(b=>b.onclick=()=>b.parentElement.querySelector('a').click())
+viewer.querySelector('.close').onclick=()=>viewer.close()
+viewer.querySelector('.next').onclick=()=>showFrame(position+1)
+viewer.querySelector('.back').onclick=()=>showFrame(position-1)
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')showFrame(position-1);if(e.key==='ArrowRight')showFrame(position+1)}
+document.querySelector('#trade').onchange=e=>document.querySelectorAll('[data-trade]').forEach(row=>{
+ row.hidden=e.target.value!=='All'&&row.dataset.trade!==e.target.value
+})
+const launch=document.querySelector('#lab button')
+launch.onclick=()=>{
+ launch.disabled=true
+ const script=document.createElement('script')
+ script.src='vault-demo.js'
+ script.onerror=()=>{launch.disabled=false;launch.textContent='Retry demo'}
+ script.onload=()=>{launch.textContent='Reset'}
+ document.head.append(script)
+}

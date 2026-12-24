@@ -19,10 +19,10 @@
 <main class="shell" id="main">
   <section class="hero" aria-labelledby="headline">
     <div class="intro">
-      <p class="eyebrow"><span class="dash"></span> Open to internships</p>
+      <p class="eyebrow"><span class="dash"></span> Class of 2028 · Open to internships</p>
       <h1 id="headline">Muhammed<br>Zain K P<span>.</span></h1>
       <p class="lede">I’m a computer science student in Mangaluru, building for the web and exploring digital ownership through Ethereum and Solidity.</p>
-      <div class="actions"><a class="btn primary" href="#projects">View my work　↓</a><a class="btn" href="https://github.com/zainkp">GitHub ↗</a></div>
+      <div class="actions"><a class="btn primary" href="#projects">View my work　↓</a><a class="btn" href="https://github.com/zainkp">GitHub ↗</a><a class="btn" download href="Muhammed-Zain-KP-CV.pdf">Download CV ↓</a></div>
     </div>
     <figure aria-hidden="true"><div class="sun"></div><svg class="birds" viewBox="0 0 200 120"><path id="bird" d="M0 1Q9 -1 14 6Q20 -3 31 0Q21 1 14 10Q8 3 0 1"/><use href="#bird" transform="translate(49 27) rotate(-11) scale(.72)"/><use href="#bird" transform="translate(112 5) rotate(-7) scale(.54)"/><use href="#bird" transform="translate(10 56) rotate(12) scale(.55)"/></svg><canvas></canvas></figure>
   </section>
@@ -31,9 +31,16 @@
     <div class="featured">
       <article class="case aevum" id="aevum">
         <div class="case-content">
-          <p class="eyebrow">BLOCKCHAIN · IN DEVELOPMENT</p><h3>Aevum</h3>
-          <p>A digital vault designed to help families pass on access to important digital assets when the owner can no longer check in.</p>
-          <details><summary>Current build and next steps</summary><div><p>The web interface is built and Supabase sign-in is working. I’m exploring how to keep encrypted files off-chain while recording check-ins on Ethereum. Smart-contract check-ins, client-side encryption and beneficiary recovery are planned.</p><p class="stack">React · TypeScript · Supabase Auth</p></div></details>
+          <p class="eyebrow">SOLIDITY · LOCAL HARDHAT DEMO</p><h3>Aevum</h3>
+          <p>How can a family recover important files if the owner can no longer check in? I built the Solidity contract for check-ins and claims, and encrypted each file in the browser before uploading it to IPFS.</p>
+          <div class="links"><a href="#lab">Try the contract ↓</a><a href="https://github.com/zainkp/Aevum">GitHub ↗</a><a href="https://github.com/zainkp/Aevum/blob/main/blockchain/contracts/AevumVault.sol">Solidity source ↗</a></div>
+          <details><summary>Architecture and key recovery</summary>
+          <div class="pipeline" role="img" aria-label="File path from browser to encrypted storage, and separate eligibility path from check-ins to release">
+          <div>Owner’s browser <b>→</b> AES-256-GCM <b>→</b> IPFS</div>
+          <div>Check-ins <b>→</b> Solidity contract <b>→</b> Release service</div></div>
+          <p>Each file has its own key. The owner’s vault passphrase protects the owner’s copy. IPFS stores encrypted files. The contract tracks deadlines and claims without storing file keys.</p>
+          <p>For shared files, the beneficiary’s public key protects a second copy of the file key. After three confirmations of a valid claim, a trusted service removes the outer protection. The beneficiary unlocks their private key with their recovery kit and passphrase to decrypt the file locally.</p>
+          <a class="textlink" href="https://github.com/zainkp/Aevum/blob/main/docs/beneficiary-key-release.md#verified-live-local-recovery-results-2026-12-23">Local recovery test ↗</a></details>
         </div>
         <div class="av" role="group" aria-label="Aevum recovery preview">
           <div class="av-top"><i>Aevum</i>Recovery preview</div>
@@ -55,13 +62,26 @@
           <div class="av-nav"><label for="av1">Check-in</label><label for="av2">Grace period</label><label for="av3">Recovery</label></div>
         </div>
       </article>
+      <div class="labwrap">
+      <a href="aevum.webp" class="shot" data-gallery="Aevum"><img src="aevum.webp" alt="Aevum dashboard with vault readiness and the next check-in deadline"></a>
+      <div id="lab"><p class="eyebrow">INTERACTIVE DEMO · BROWSER EVM</p><h3>Test the recovery rules</h3>
+      <p>Run AevumVault.sol in a temporary Ethereum virtual machine in this tab. Try an early claim, advance 181 days, then add 30 days and claim again. A check-in restarts the timer.</p>
+      <output aria-live="polite">Ready to deploy locally. No wallet or test ETH needed.</output>
+      <div class="labcontrols"><button value="reset">Run demo</button><button disabled value="advance">+181 days</button><button disabled value="grace">+30 days</button><button disabled value="check">Check in</button><button disabled value="claim">Claim</button></div>
+      <code></code><br><a class="stack" href="contract/NOTICE.txt">EVM sources and licences</a></div></div>
+      <article class="case" id="vouch"><div class="gallery"><a href="vouch.webp" class="shot" data-gallery="VOUCH"><img src="vouch.webp" alt="VOUCH worker directory landing page"></a><a href="passport.webp" class="shot" data-gallery="VOUCH"><img src="passport.webp" alt="VOUCH professional passport onboarding"></a><button type="button">View 2 screens ↗</button></div>
+      <div class="case-content"><p class="eyebrow">HACKATOPIA · TEAM PROJECT</p><h3>VOUCH</h3><p>Skilled workers can carry proof of their experience between jobs. I built the worker directory and passport onboarding, then connected the React interface to FastAPI through a typed client.</p>
+      <div class="links"><a href="https://github.com/zainkp/VOUCH">GitHub ↗</a><a href="https://github.com/zainkp/VOUCH/pull/2">My integration ↗</a></div>
+      <details><summary>Try the directory with sample data</summary><label>Filter workers by trade <select id="trade"><option>All</option><option>Electrical</option><option>Carpentry</option></select></label><div class="workers"><details data-trade="Electrical"><summary>Asha · Electrician</summary><p>Sample passport · 4 years of experience in residential wiring and panel installation.</p></details><details data-trade="Carpentry"><summary>Ravi · Carpenter</summary><p>Sample passport · 6 years of experience fitting doors and custom cabinetry.</p></details></div></details></div></article>
+      <article class="case" id="luxe"><div class="gallery"><a href="luxenest.webp" class="shot" data-gallery="LuxeNest"><img src="luxenest.webp" alt="LuxeNest storefront"></a><a href="collections.webp" class="shot" data-gallery="LuxeNest"><img src="collections.webp" alt="LuxeNest collections with furniture filters"></a><a href="sofas.webp" class="shot" data-gallery="LuxeNest"><img src="sofas.webp" alt="Sofa designs and prices in the dark theme"></a><button type="button">View 3 screens ↗</button></div>
+      <div class="case-content"><p class="eyebrow">E-COMMERCE · PERSONAL PROJECT</p><h3>LuxeNest</h3><p>I built a 50-product furniture store in React. Visitors can filter the catalogue by category, switch themes and add items to a cart.</p><div class="links"><a href="https://luxenest-ruddy.vercel.app/">Live demo ↗</a><a href="https://github.com/zainkp/LuxeNest">GitHub ↗</a></div></div></article>
       <article class="case" id="drillproof">
-        <div class="case-visual drills" aria-hidden="true"><svg viewBox="0 0 360 115"><path d="M12 94h338M12 60h338M12 26h338" stroke="#263653" stroke-dasharray="3 6"/><path d="M14 87h64l19-27h48l22 18 38-35h52l24-20h66" fill="none" stroke="#6594ff" stroke-width="2"/><circle cx="281" cy="23" r="5" fill="#97b8ff"/></svg><span>Drillproof</span></div>
-        <div class="case-content"><p class="eyebrow">EMERGENCY SERVICES · HACKATHON</p><h3>DRILLPROOF</h3><p>A platform concept our team built and pitched at Founder's Arena to help institutions document emergency drills and show how prepared they are.</p></div>
+        <a class="shot" data-gallery="DRILLPROOF" href="drillproof.webp"><img src="drillproof.webp" alt="DRILLPROOF evacuation simulation on the landing page"></a>
+        <div class="case-content"><p class="eyebrow">EMERGENCY SERVICES · HACKATHON</p><h3>DRILLPROOF</h3><p>A platform concept our team built and pitched at Founder's Arena to help institutions document emergency drills and show how prepared they are. I built the React landing page with a campus evacuation simulation and an interactive preparedness walkthrough.</p><a class="textlink" href="https://github.com/zainkp/DRILLPROOF/pull/1">My landing page contribution ↗</a></div>
       </article>
       <article class="case">
         <div class="case-visual focus" aria-hidden="true"><svg viewBox="0 0 360 115"><circle cx="180" cy="54" r="44" fill="none" stroke="#2b416b" stroke-width="4"/><circle cx="180" cy="54" r="44" pathLength="100" stroke-dasharray="72 28" transform="rotate(-90 180 54)" stroke-linecap="round" fill="none" stroke="#79a4ff" stroke-width="4"/><text x="180" y="60" text-anchor="middle" fill="#e0eaff" font-size="20" font-family="monospace">25:00</text></svg><span>ClearMind</span></div>
-        <div class="case-content"><p class="eyebrow">ACCESSIBILITY · HACKATHON</p><h3>ClearMind</h3><p>A study companion for neurodivergent students. The prototype explored a focus timer, a low-distraction interface and different ways to break down tasks.</p><a class="textlink" href="https://github.com/zainkp/clearmind">View ClearMind on GitHub</a></div>
+        <div class="case-content"><p class="eyebrow">ACCESSIBILITY · HACKATHON</p><h3>ClearMind</h3><p>A study companion for neurodivergent students. I extended the focus timer with custom session lengths, an animated SVG countdown and a completion cue.</p><a class="textlink" href="https://github.com/zainkp/clearmind">View ClearMind on GitHub</a></div>
       </article>
     </div>
   </section>
@@ -72,21 +92,21 @@
     </div>
     <p id="filter-count" class="sr" role="status"></p>
     <div class="archive">
-      <article data-category="web"><span class="tag">IN DEVELOPMENT</span><h3><a href="#aevum">Aevum</a></h3><p>Digital continuity vault and beneficiary recovery design.</p><span class="stack">React · TypeScript · Supabase Auth</span></article>
+      <article data-category="web"><span class="tag">LOCAL PROTOTYPE</span><h3><a href="#aevum">Aevum</a></h3><p>Encrypted storage and contract-based beneficiary recovery.</p><span class="stack">Solidity · Hardhat · React · IPFS</span></article>
       <article data-category="web"><span class="tag">TEAM HACKATHON</span><h3><a href="#drillproof">DRILLPROOF</a></h3><p>Emergency drill readiness for schools, hostels and other institutions.</p><span class="stack">Founder's Arena</span></article>
       <article data-category="web"><span class="tag">TEAM HACKATHON</span><h3><a href="https://github.com/zainkp/clearmind">ClearMind</a></h3><p>Accessibility-first study tools, including a focus timer and a dim mode for students with ADHD, dyslexia or autism.</p><span class="stack">React · TypeScript · Tailwind CSS</span></article>
       <article data-category="web"><span class="tag">TEAM HACKATHON</span><h3><a href="https://github.com/zainkp/VOUCH">VOUCH</a></h3><p>A professional passport for skilled workers. Workers can build a profile and share their experience with contractors through a public directory.</p><span class="stack">React · TypeScript · Tailwind CSS · Firebase</span></article>
       <article data-category="web"><span class="tag">PERSONAL PROJECT</span><h3><a href="https://github.com/zainkp/LuxeNest">LuxeNest</a></h3><p>A responsive furniture storefront with a 50-product catalogue and light and dark themes.</p><span class="stack">React · Vite · Framer Motion</span></article>
       <article data-category="web"><span class="tag">PERSONAL PROJECT</span><h3><a href="https://github.com/zainkp/flask-notes-app">Flask Notes App</a></h3><p>A database-backed notes app with note creation, editing, deletion and an AI summarisation experiment.</p><span class="stack">Python · Flask · MySQL · Jinja</span></article>
       <article data-category="data"><span class="tag">TEAM HACKATHON</span><h3>Harmful Content Propagation Detector</h3><p>An early-warning workflow that tracks how quickly flagged topics spread and sends alerts based on risk. Our prototype used simulated data and Gmail alerts.</p><span class="stack">n8n · Telegram · Google Sheets</span></article>
-      <article data-category="data"><span class="tag">INTERNSHIP PROJECT</span><h3><a href="https://github.com/zainkp/Muhammed_INBT021465_iNeuBytes">CIFAR-10 Image Classification</a></h3><p>An AlexNet-style baseline adapted to small images, with a fixed data split for reproducible experiments.</p><span class="stack">Python · TensorFlow · Keras</span></article>
+      <article data-category="data"><span class="tag">INTERNSHIP PROJECT</span><h3><a href="https://github.com/zainkp/cnn-image-classification">CIFAR-10 Image Classification</a></h3><p>My baseline reached <strong>77.25% test accuracy</strong> on 10,000 images. Looking at recall showed me what the average hid. The model identified 88% of cars but only 61.5% of cats. <a href="https://github.com/zainkp/cnn-image-classification/blob/main/Task_1_CNN/results/metrics/baseline_test_metrics.json">Test metrics ↗</a></p><span class="stack">Python · TensorFlow · Keras</span></article>
     </div>
   </section>
   <section id="about" class="section" aria-labelledby="about-title">
     <div class="about-grid">
       <div><p class="eyebrow"><span class="dash"></span> ABOUT</p><h2 id="about-title">About me</h2><p class="about-copy">I’m from Kerala and I’m studying Computer Science and Engineering at Yenepoya Institute of Technology. I’m most interested in digital ownership and smart contracts, and I use projects to see where those ideas hold up in practice. I’ve also built web apps, worked with automation at hackathons, and trained image classifiers during an AI/ML internship.</p></div>
       <dl class="facts">
-        <div><dt>EDUCATION</dt><dd>B.E. Computer Science &amp; Engineering<br><span>IoT, Cybersecurity &amp; Blockchain · Yenepoya Institute of Technology</span></dd></div>
+        <div><dt>EDUCATION</dt><dd>B.E. Computer Science &amp; Engineering · Expected 2028<br><span>IoT, Cybersecurity &amp; Blockchain · Yenepoya Institute of Technology</span></dd></div>
         <div><dt>EXPERIENCE</dt><dd>AI/ML Internship · iNeuBytes<br><span>Computer vision and CNN experiments</span></dd></div>
         <div><dt>HACKATHONS</dt><dd>Founder’s Arena · Automathon · PAETRIX · HACKATOPIA 2K26</dd></div>
         <div><dt>TOOLS</dt><dd>React, TypeScript, Python, Flask, Firebase, Supabase, Git and n8n<br><span>Currently learning Ethereum and Solidity</span></dd></div>
@@ -100,16 +120,17 @@
 <p class="eyebrow">EXPERIENCE &amp; COMMUNITY</p><h2>Beyond the classroom</h2>
 <div class="timeline">
 <article><time>17–18 NOV 2026</time><div><h3>Founders Arena</h3><p>At P.A. College of Engineering, our five-person team built DRILLPROOF on day one. On day two, we pitched how schools and hospitals could use drill logs, checklists and evidence to demonstrate readiness. The hardest question was who would pay for it.</p></div></article>
-<article><time>14 NOV 2026</time><div><h3>GDG DevFest Mangaluru</h3><p>I attended sessions on budgeting tokens for AI applications, prototyping with multiple agents and designing serverless systems that scale on Google Cloud.</p></div></article>
-<article><time>OCT 2026</time><div><h3>HACKATOPIA 2K26 &amp; Nexus Build Day</h3><p>At YIT, I worked on VOUCH, from the worker directory and passport onboarding to Google sign-in. I also attended Nexus Build Day on 24 October.</p></div></article>
+
+<article><time>OCT 2026</time><div><h3>HACKATOPIA 2K26</h3><p>At YIT, I worked on VOUCH, from the worker directory and passport onboarding to Google sign-in.</p></div></article>
 <article><time>2026</time><div><h3>AI/ML Intern · iNeuBytes</h3><p>I worked with 32 × 32 images across ten categories in CIFAR-10. I trained a baseline convolutional network on a CPU and kept the splits, logs and evaluation figures together to make experiments easier to compare.</p></div></article>
-<article><time>APR 2026</time><div><h3>PAETRIX</h3><p>I participated at P.A. College of Engineering in Mangaluru.</p></div></article>
-<article><time>04–05 DEC 2025</time><div><h3>Automathon · MCE Hassan</h3><p>Our team used n8n to connect Telegram, Google Sheets and Gmail. We tested how a sudden rise in flagged messages could trigger an alert.</p></div></article>
+
+<article><time>04–05 DEC 2025</time><div><h3>Automathon · MCE Hassan</h3><p>I was part of the team behind an n8n prototype that used simulated Telegram activity to test risk scoring and Gmail alerts.</p></div></article>
 </div></section>
   <section id="contact" class="section contact" aria-labelledby="contact-title">
-    <div><p class="eyebrow"><span class="dash"></span> CONTACT</p><h2 id="contact-title">Let’s connect.</h2><p>Open to internships and project collaborations, especially in blockchain and web development.</p></div>
-    <div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/muhammed-zain-k-p">LinkedIn</a><a class="btn" href="https://github.com/zainkp">GitHub ↗</a></div>
+    <div><p class="eyebrow"><span class="dash"></span> CONTACT</p><h2 id="contact-title">Let’s connect.</h2><a href="mailto:zainkp777@gmail.com">zainkp777@gmail.com</a><p>Class of 2028 · Open to internships and project collaborations, especially in blockchain and web development.</p></div>
+    <div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/muhammed-zain-k-p">LinkedIn</a><a class="btn" href="https://github.com/zainkp">GitHub ↗</a><a class="btn" download href="Muhammed-Zain-KP-CV.pdf">Download CV ↓</a></div>
   </section>
 </main>
 <footer class="shell footer"><span>Muhammed Zain K P</span><a href="#top">Back to top</a></footer>
+<dialog id="viewer"><div><b></b><button class="close">Close ×</button></div><img alt=""><div><button class="back">← Previous</button><span aria-live="polite"></span><button class="next">Next →</button></div></dialog>
 </body></html>
