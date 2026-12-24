@@ -33,7 +33,7 @@
         <div class="case-content">
           <p class="eyebrow">SOLIDITY · LOCAL HARDHAT DEMO</p><h3>Aevum</h3>
           <p>How can a family recover important files if the owner can no longer check in? I built the Solidity contract for check-ins and claims, and encrypted each file in the browser before uploading it to IPFS.</p>
-          <div class="links"><a href="#lab">Try the contract ↓</a><a href="https://github.com/zainkp/Aevum">GitHub ↗</a><a href="https://github.com/zainkp/Aevum/blob/main/blockchain/contracts/AevumVault.sol">Solidity source ↗</a></div>
+          <div class="links"><a href="#lab">Try the demo ↓</a><a href="https://github.com/zainkp/Aevum">GitHub ↗</a><a href="https://github.com/zainkp/Aevum/blob/main/blockchain/contracts/AevumVault.sol">Solidity source ↗</a></div>
           <details><summary>Architecture and key recovery</summary>
           <div class="pipeline" role="img" aria-label="File path from browser to encrypted storage, and separate eligibility path from check-ins to release">
           <div>Owner’s browser <b>→</b> AES-256-GCM <b>→</b> IPFS</div>
@@ -42,33 +42,17 @@
           <p>For shared files, the beneficiary’s public key protects a second copy of the file key. After three confirmations of a valid claim, a trusted service removes the outer protection. The beneficiary unlocks their private key with their recovery kit and passphrase to decrypt the file locally.</p>
           <a class="textlink" href="https://github.com/zainkp/Aevum/blob/main/docs/beneficiary-key-release.md#verified-live-local-recovery-results-2026-12-23">Local recovery test ↗</a></details>
         </div>
-        <div class="av" role="group" aria-label="Aevum recovery preview">
-          <div class="av-top"><i>Aevum</i>Recovery preview</div>
-          <input id="av1" type="radio" name="avstage" checked><input id="av2" type="radio" name="avstage"><input id="av3" type="radio" name="avstage">
-          <svg viewBox="0 0 360 170" aria-hidden="true">
-            <g fill="none" stroke="currentColor">
-              <path opacity=".35" d="M0 85H99M261 85H360M18 74H60L71 63H100M260 107H289L300 96H342"/>
-              <circle cx="18" cy="74" r="2"/><circle cx="342" cy="96" r="2"/>
-              <circle cx="180" cy="85" r="80" opacity=".3"/>
-              <circle class="av-dial" cx="180" cy="85" r="71" stroke-width="9" stroke-dasharray="1 4.31"/>
-              <circle cx="180" cy="85" r="61" opacity=".4"/>
-              <circle class="av-ring" cx="180" cy="85" r="61" pathLength="100" stroke-width="3" stroke-linecap="round" transform="rotate(-90 180 85)"/>
-              <path class="av-shackle" d="M165 82V68a15 15 0 0 1 30 0V82" stroke-width="6" stroke-linecap="round"/>
-              <rect x="156" y="78" width="48" height="37" rx="7" fill="currentColor"/>
-              <path stroke="#18332b" stroke-width="5" stroke-linecap="round" d="M180 94v9"/><circle cx="180" cy="94" r="5" fill="#18332b" stroke="none"/>
-            </g>
-          </svg>
-          <div class="av-info"><p><b>Vault locked</b>Every 180 days, the owner checks in to restart the timer.</p><p><b>30-day grace period</b>After a missed check-in, the owner has 30 more days to reset the timer.</p><p><b>Recovery available</b>If the owner still hasn’t checked in, the designated beneficiary can begin recovery.</p></div>
-          <div class="av-nav"><label for="av1">Check-in</label><label for="av2">Grace period</label><label for="av3">Recovery</label></div>
-        </div>
+        <a href="aevum.webp" class="shot dashboard" data-gallery="Aevum" aria-label="Enlarge the Aevum dashboard">
+          <img src="aevum.webp" width="1600" height="718" alt="Aevum dashboard showing vault readiness and the next check-in">
+          <span>View dashboard ↗</span>
+        </a>
       </article>
-      <div class="labwrap">
-      <a href="aevum.webp" class="shot" data-gallery="Aevum"><img src="aevum.webp" alt="Aevum dashboard with vault readiness and the next check-in deadline"></a>
-      <div id="lab"><p class="eyebrow">INTERACTIVE DEMO · BROWSER EVM</p><h3>Test the recovery rules</h3>
+      <details class="labwrap" id="lab"><summary>Try the Solidity demo</summary>
+      <div class="labbody"><div><p class="eyebrow">INTERACTIVE DEMO · BROWSER EVM</p><h3>Test the recovery rules</h3>
       <p>Run AevumVault.sol in a temporary Ethereum virtual machine in this tab. Try an early claim, advance 181 days, then add 30 days and claim again. A check-in restarts the timer.</p>
-      <output aria-live="polite">Ready to deploy locally. No wallet or test ETH needed.</output>
+      </div><div><output aria-live="polite">Ready to deploy locally. No wallet or test ETH needed.</output>
       <div class="labcontrols"><button value="reset">Run demo</button><button disabled value="advance">+181 days</button><button disabled value="grace">+30 days</button><button disabled value="check">Check in</button><button disabled value="claim">Claim</button></div>
-      <code></code><br><a class="stack" href="contract/NOTICE.txt">EVM sources and licences</a></div></div>
+      <code></code><br><a class="stack" href="contract/NOTICE.txt">EVM sources and licences</a></div></div></details>
       <article class="case" id="vouch"><div class="gallery"><a href="vouch.webp" class="shot" data-gallery="VOUCH"><img src="vouch.webp" alt="VOUCH worker directory landing page"></a><a href="passport.webp" class="shot" data-gallery="VOUCH"><img src="passport.webp" alt="VOUCH professional passport onboarding"></a><button type="button">View 2 screens ↗</button></div>
       <div class="case-content"><p class="eyebrow">HACKATOPIA · TEAM PROJECT</p><h3>VOUCH</h3><p>Skilled workers can carry proof of their experience between jobs. I built the worker directory and passport onboarding, then connected the React interface to FastAPI through a typed client.</p>
       <div class="links"><a href="https://github.com/zainkp/VOUCH">GitHub ↗</a><a href="https://github.com/zainkp/VOUCH/pull/2">My integration ↗</a></div>
@@ -132,5 +116,5 @@
   </section>
 </main>
 <footer class="shell footer"><span>Muhammed Zain K P</span><a href="#top">Back to top</a></footer>
-<dialog id="viewer"><div><b></b><button class="close">Close ×</button></div><img alt=""><div><button class="back">← Previous</button><span aria-live="polite"></span><button class="next">Next →</button></div></dialog>
+<dialog id="viewer" aria-label="Project screenshots"><div><b></b><button class="zoom">Zoom +</button><button class="close">Close ×</button></div><div class="pan"><img alt=""></div><div><button class="back">← Previous</button><span aria-live="polite"></span><button class="next">Next →</button></div></dialog>
 </body></html>

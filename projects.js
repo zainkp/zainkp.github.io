@@ -80,6 +80,7 @@ let shots=[],position=0
 function showFrame(i){
  position=(i+shots.length)%shots.length
  const active=shots[position],picture=viewer.querySelector('img')
+ toggleZoom(false);picture.classList.remove("reveal");void picture.offsetWidth;picture.classList.add("reveal")
  picture.src=active.href
  picture.alt=active.querySelector('img').alt
  viewer.querySelector('b').textContent=active.dataset.gallery
@@ -109,3 +110,34 @@ launch.onclick=()=>{
  script.onload=()=>{launch.textContent='Reset'}
  document.head.append(script)
 }
+
+const lab=document.querySelector('#lab')
+function openLab(){lab.open=true}
+document.querySelector('a[href="#lab"]').addEventListener('click',openLab)
+if(location.hash==='#lab')openLab()
+window.addEventListener('hashchange',()=>{if(location.hash==='#lab')openLab()})
+const pan=viewer.querySelector('.pan'),zoom=viewer.querySelector('.zoom')
+function toggleZoom(big){
+ pan.classList.toggle('big',big)
+ zoom.textContent=big?'Fit −':'Zoom +'
+ pan.scrollTo(0,0)
+}
+zoom.onclick=pan.querySelector('img').onclick=()=>toggleZoom(!pan.classList.contains('big'))
+let startPoint
+pan.addEventListener('touchstart',e=>{
+ startPoint=e.touches.length===1&&!pan.classList.contains('big')?e.touches[0]:null
+},{passive:true})
+pan.addEventListener('touchcancel',()=>{startPoint=null})
+pan.addEventListener('touchend',e=>{
+ if(!startPoint||shots.length<2)return
+ const dx=e.changedTouches[0].clientX-startPoint.clientX,dy=e.changedTouches[0].clientY-startPoint.clientY
+ startPoint=null
+ if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.4)showFrame(position+(dx<0?1:-1))
+},{passive:true})
+viewer.querySelector('.close').addEventListener('touchend',event=>{
+ const point=event.changedTouches[0]
+ if(document.elementFromPoint(point.clientX,point.clientY)===event.currentTarget){
+  event.preventDefault()
+  viewer.close()
+ }
+},{passive:false})
